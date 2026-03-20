@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ALQUIMIUS — O Supremo Químico</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@300;400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --acid: #00FFB2;
+    --plasma: #FFD700;
+    --danger: #FF3C3C;
+    --void: #05050F;
+    --deep: #0A0A1A;
+    --mid: #111128;
+    --surface: #1A1A35;
+    --text: #E0E8FF;
+    --muted: #6070A0;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--void);
+    color: var(--text);
+    font-family: 'Rajdhani', sans-serif;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  /* ANIMATED BG */
+  .bg-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 20% 10%, rgba(0,255,178,0.07) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 80% at 80% 90%, rgba(255,215,0,0.06) 0%, transparent 60%),
+      var(--void);
+  }
+
+  .molecules {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .mol {
+    position: absolute;
+    border-radius: 50%;
+    animation: float linear infinite;
+    opacity: 0.12;
+  }
+
+  @keyframes float {
+    from { transform: translateY(110vh) rotate(0deg); }
+    to { transform: translateY(-10vh) rotate(360deg); }
+  }
+
+  /* HEXAGON GRID PATTERN */
+  .hex-grid {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    background-image:
+      repeating-linear-gradient(60deg, rgba(0,255,178,0.03) 0px, rgba(0,255,178,0.03) 1px, transparent 1px, transparent 30px),
+      repeating-linear-gradient(120deg, rgba(0,255,178,0.03) 0px, rgba(0,255,178,0.03) 1px, transparent 1px, transparent 30px),
+      repeating-linear-gradient(0deg, rgba(0,255,178,0.02) 0px, rgba(0,255,178,0.02) 1px, transparent 1px, transparent 30px);
+  }
+
+  .wrapper {
+    position: relative;
+    z-index: 1;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 20px 80px;
+  }
+
+  /* HEADER */
+  .hero-header {
+    text-align: center;
+    margin-bottom: 60px;
+    position: relative;
+  }
+
+  .hero-number {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 6px;
+    color: var(--acid);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    animation: blink 3s infinite;
+  }
+
+  @keyframes blink {
+    0%, 90%, 100% { opacity: 1; }
+    95% { opacity: 0.3; }
+  }
+
+  .hero-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(72px, 14vw, 130px);
+    line-height: 0.9;
+    letter-spacing: 4px;
+    background: linear-gradient(135deg, var(--acid) 0%, #00CCFF 50%, var(--plasma) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 0 40px rgba(0,255,178,0.4));
+    animation: shimmer 4s ease infinite;
+    background-size: 200% 200%;
+  }
+
+  @keyframes shimmer {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  .hero-subtitle {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(18px, 4vw, 28px);
+    letter-spacing: 12px;
+    color: var(--plasma);
+    margin-top: 4px;
+    opacity: 0.9;
+  }
+
+  .divider-line {
+    width: 200px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--acid), transparent);
+    margin: 24px auto;
+  }
+
+  /* HERO CARD */
+  .hero-card {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+    gap: 0;
+    background: var(--surface);
+    border: 1px solid rgba(0,255,178,0.15);
+    border-radius: 2px;
+    overflow: hidden;
+    margin-bottom: 40px;
+    box-shadow: 0 0 60px rgba(0,255,178,0.05), 0 20px 40px rgba(0,0,0,0.5);
+    position: relative;
+  }
+
+  .hero-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--acid), var(--plasma), var(--acid));
+    animation: scanline 3s linear infinite;
+    background-size: 200% 100%;
+  }
+
+  @keyframes scanline {
+    from { background-position: -200% 0; }
+    to { background-position: 200% 0; }
+  }
+
+  /* PORTRAIT */
+  .hero-portrait {
+    background: var(--deep);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    border-right: 1px solid rgba(0,255,178,0.1);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-portrait::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; right: -40px;
+    width: 160px; height: 160px;
+    border: 2px solid rgba(0,255,178,0.08);
+    border-radius: 50%;
+  }
+
+  .avatar-ring {
+    position: relative;
+    width: 160px;
+    height: 160px;
+    margin-bottom: 20px;
+  }
+
+  .avatar-ring::before, .avatar-ring::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    animation: spin linear infinite;
+  }
+
+  .avatar-ring::before {
+    inset: -6px;
+    border: 2px solid transparent;
+    border-top-color: var(--acid);
+    border-right-color: var(--acid);
+    animation-duration: 3s;
+  }
+
+  .avatar-ring::after {
+    inset: -12px;
+    border: 1px solid transparent;
+    border-bottom-color: var(--plasma);
+    border-left-color: var(--plasma);
+    animation-duration: 5s;
+    animation-direction: reverse;
+  }
+
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .avatar-inner {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, var(--mid), var(--void));
+    border: 2px solid rgba(0,255,178,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 64px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .avatar-inner::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 30% 30%, rgba(0,255,178,0.15), transparent 60%);
+  }
+
+  .atom-symbol {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 80px;
+    color: var(--acid);
+    text-shadow: 0 0 20px rgba(0,255,178,0.8), 0 0 60px rgba(0,255,178,0.4);
+    animation: pulse-glow 2s ease-in-out infinite;
+    line-height: 1;
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% { text-shadow: 0 0 20px rgba(0,255,178,0.8), 0 0 60px rgba(0,255,178,0.4); }
+    50% { text-shadow: 0 0 40px rgba(0,255,178,1), 0 0 100px rgba(0,255,178,0.6); }
+  }
+
+  .portrait-name {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 3px;
+    text-align: center;
+    margin-top: 4px;
+  }
+
+  .portrait-class {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    color: var(--acid);
+    letter-spacing: 4px;
+    text-align: center;
+  }
+
+  .stat-bars {
+    width: 100%;
+    margin-top: 24px;
+  }
+
+  .stat-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .stat-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px;
+    color: var(--muted);
+    letter-spacing: 1px;
+    width: 28px;
+    text-transform: uppercase;
+  }
+
+  .stat-track {
+    flex: 1;
+    height: 4px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .stat-fill {
+    height: 100%;
+    border-radius: 2px;
+    animation: fill-bar 1.5s ease forwards;
+    transform-origin: left;
+  }
+
+  @keyframes fill-bar {
+    from { width: 0%; }
+  }
+
+  .stat-val {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    color: var(--text);
+    width: 24px;
+    text-align: right;
+  }
+
+  /* INFO PANEL */
+  .hero-info {
+    padding: 36px 36px 36px 36px;
+  }
+
+  .info-block {
+    margin-bottom: 28px;
+  }
+
+  .info-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px;
+    color: var(--acid);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .info-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(0,255,178,0.15);
+  }
+
+  .info-text {
+    font-size: 15px;
+    line-height: 1.7;
+    color: #B0C0E8;
+    font-weight: 300;
+  }
+
+  .highlight {
+    color: var(--acid);
+    font-weight: 600;
+  }
+
+  .highlight-gold {
+    color: var(--plasma);
+    font-weight: 600;
+  }
+
+  /* POWERS GRID */
+  .powers-section {
+    margin-bottom: 40px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 6px;
+    color: var(--text);
+  }
+
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(0,255,178,0.3), transparent);
+  }
+
+  .powers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+  }
+
+  .power-card {
+    background: var(--deep);
+    border: 1px solid rgba(0,255,178,0.08);
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s, transform 0.3s;
+    cursor: default;
+  }
+
+  .power-card:hover {
+    border-color: rgba(0,255,178,0.3);
+    transform: translateY(-2px);
+  }
+
+  .power-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: var(--card-color, var(--acid));
+    opacity: 0.8;
+  }
+
+  .power-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at top left, rgba(0,255,178,0.04), transparent 60%);
+    pointer-events: none;
+  }
+
+  .power-icon {
+    font-size: 28px;
+    margin-bottom: 10px;
+    display: block;
+  }
+
+  .power-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 3px;
+    color: var(--card-color, var(--acid));
+    margin-bottom: 8px;
+  }
+
+  .power-desc {
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--muted);
+    font-weight: 300;
+  }
+
+  .power-level {
+    position: absolute;
+    top: 16px; right: 16px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    color: rgba(255,255,255,0.2);
+    letter-spacing: 2px;
+  }
+
+  /* FORMULA TABLE */
+  .formula-section {
+    margin-bottom: 40px;
+  }
+
+  .formula-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 13px;
+  }
+
+  .formula-table th {
+    text-align: left;
+    color: var(--acid);
+    font-size: 10px;
+    letter-spacing: 3px;
+    padding: 12px 16px;
+    border-bottom: 1px solid rgba(0,255,178,0.15);
+    font-weight: 400;
+  }
+
+  .formula-table td {
+    padding: 14px 16px;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    color: #A0B8D8;
+    vertical-align: top;
+  }
+
+  .formula-table tr:hover td {
+    background: rgba(0,255,178,0.03);
+  }
+
+  .formula-tag {
+    display: inline-block;
+    background: rgba(0,255,178,0.1);
+    border: 1px solid rgba(0,255,178,0.2);
+    color: var(--acid);
+    padding: 2px 8px;
+    font-size: 11px;
+    border-radius: 2px;
+  }
+
+  .formula-tag.gold {
+    background: rgba(255,215,0,0.1);
+    border-color: rgba(255,215,0,0.2);
+    color: var(--plasma);
+  }
+
+  .formula-tag.red {
+    background: rgba(255,60,60,0.1);
+    border-color: rgba(255,60,60,0.2);
+    color: var(--danger);
+  }
+
+  /* QUOTE */
+  .quote-block {
+    background: linear-gradient(135deg, rgba(0,255,178,0.05), rgba(0,200,255,0.05));
+    border-left: 3px solid var(--acid);
+    padding: 24px 32px;
+    margin: 40px 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .quote-block::before {
+    content: '"';
+    position: absolute;
+    top: -20px; left: 16px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 120px;
+    color: rgba(0,255,178,0.06);
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .quote-text {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--text);
+    font-style: italic;
+    position: relative;
+  }
+
+  .quote-author {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    color: var(--acid);
+    letter-spacing: 3px;
+    margin-top: 12px;
+  }
+
+  /* WEAKNESS */
+  .weakness-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .weakness-card {
+    background: rgba(255,60,60,0.05);
+    border: 1px solid rgba(255,60,60,0.12);
+    padding: 16px 20px;
+  }
+
+  .weakness-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 16px;
+    letter-spacing: 2px;
+    color: var(--danger);
+    margin-bottom: 6px;
+  }
+
+  .weakness-desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  /* ORIGIN TIMELINE */
+  .timeline {
+    position: relative;
+    padding-left: 32px;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 8px; top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--acid), transparent);
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 24px;
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -28px; top: 6px;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--acid);
+    box-shadow: 0 0 10px var(--acid);
+  }
+
+  .timeline-year {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    color: var(--acid);
+    letter-spacing: 2px;
+    margin-bottom: 4px;
+  }
+
+  .timeline-text {
+    font-size: 14px;
+    color: #A0B8D8;
+    line-height: 1.6;
+  }
+
+  /* FOOTER */
+  .footer {
+    text-align: center;
+    margin-top: 60px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(0,255,178,0.08);
+  }
+
+  .footer-text {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 4px;
+  }
+
+  .footer-text span {
+    color: var(--acid);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 640px) {
+    .hero-card { grid-template-columns: 1fr; }
+    .hero-portrait { border-right: none; border-bottom: 1px solid rgba(0,255,178,0.1); padding: 30px; }
+    .weakness-grid { grid-template-columns: 1fr; }
+    .hero-info { padding: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-layer"></div>
+<div class="hex-grid"></div>
+<div class="molecules" id="molecules"></div>
+
+<div class="wrapper">
+
+  <!-- HEADER -->
+  <div class="hero-header">
+    <div class="hero-number">FICHA DE HERÓI · CLASSIFICAÇÃO S · ID: AU-79</div>
+    <div class="hero-name">ALQUIMIUS</div>
+    <div class="hero-subtitle">O Arquiteto Molecular</div>
+    <div class="divider-line"></div>
+  </div>
+
+  <!-- HERO CARD -->
+  <div class="hero-card">
+    <div class="hero-portrait">
+      <div class="avatar-ring">
+        <div class="avatar-inner">
+          <span class="atom-symbol">⚗</span>
+        </div>
+      </div>
+      <div class="portrait-class">CIENTISTA SUPREMO</div>
+      <div class="portrait-name">KAITO MEIRON · 17 ANOS</div>
+
+      <div class="stat-bars">
+        <div class="stat-row">
+          <span class="stat-label">INT</span>
+          <div class="stat-track"><div class="stat-fill" style="width:100%; background: linear-gradient(90deg, #00FFB2, #00CCFF);"></div></div>
+          <span class="stat-val">10B</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">SYN</span>
+          <div class="stat-track"><div class="stat-fill" style="width:95%; background: linear-gradient(90deg, #FFD700, #FF9500);"></div></div>
+          <span class="stat-val">95</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">VEL</span>
+          <div class="stat-track"><div class="stat-fill" style="width:72%; background: linear-gradient(90deg, #00FFB2, #00FFB2);"></div></div>
+          <span class="stat-val">72</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">DEF</span>
+          <div class="stat-track"><div class="stat-fill" style="width:60%; background: linear-gradient(90deg, #00CCFF, #0066FF);"></div></div>
+          <span class="stat-val">60</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">ATK</span>
+          <div class="stat-track"><div class="stat-fill" style="width:88%; background: linear-gradient(90deg, #FF3C3C, #FF9500);"></div></div>
+          <span class="stat-val">88</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-info">
+      <div class="info-block">
+        <div class="info-label">Identidade Real</div>
+        <div class="info-text">
+          <span class="highlight">Kaito Meiron</span>, estudante de 17 anos de uma escola técnica em São Paulo. Filho de um farmacêutico e uma professora de química, cresceu entre frascos e fórmulas. Considerado um <span class="highlight-gold">prodígio absurdo</span> — memorizou toda a tabela periódica aos 8 anos, não por obrigação, mas por prazer.
+        </div>
+      </div>
+
+      <div class="info-block">
+        <div class="info-label">Origem dos Poderes</div>
+        <div class="info-text">
+          Durante um experimento em seu laboratório caseiro, Kaito foi atingido por um raio enquanto trabalhava com um <span class="highlight">catalisador de tungstênio</span> e nióbio. A descarga elétrica fez os íons metálicos penetrarem em seu córtex pré-frontal e fundirem-se a seus neurônios. Resultado: seu cérebro agora <span class="highlight-gold">opera como um supercomputador químico</span>, capaz de perceber, analisar e manipular estruturas moleculares em tempo real — como se pudesse enxergar o mundo em resolução atômica.
+        </div>
+      </div>
+
+      <div class="info-block">
+        <div class="info-label">Personalidade</div>
+        <div class="info-text">
+          Caótico e genial. Fala em mil por hora, mistura cálculos com piadas, e trata batalhas épicas como <span class="highlight">problemas de titulação</span>. Odeia ser chamado de "mágico" — para ele, tudo é ciência. Possui uma arrogância científica temperada por uma curiosidade genuína sobre o mundo e um senso de humor ácido (literalmente).
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUOTE -->
+  <div class="quote-block">
+    <div class="quote-text">
+      "Magia? Não existe magia. Existe química que você ainda não estudou. E eu estudei <em>tudo</em>."
+    </div>
+    <div class="quote-author">— ALQUIMIUS · Batalha contra o Titã de Pedra, 2024</div>
+  </div>
+
+  <!-- POWERS -->
+  <div class="powers-section">
+    <div class="section-header">
+      <div class="section-title">PODERES & HABILIDADES</div>
+      <div class="section-line"></div>
+    </div>
+    <div class="powers-grid">
+
+      <div class="power-card" style="--card-color: #00FFB2;">
+        <span class="power-level">LVL MAX</span>
+        <span class="power-icon">🧠</span>
+        <div class="power-name">Visão Molecular</div>
+        <div class="power-desc">Enxerga a composição química de qualquer material, ser vivo ou substância em raio de 100m. Analisa moléculas em tempo real como se fossem hologramas flutuando no ar.</div>
+      </div>
+
+      <div class="power-card" style="--card-color: #FFD700;">
+        <span class="power-level">LVL 9</span>
+        <span class="power-icon">⚗️</span>
+        <div class="power-name">Síntese Instantânea</div>
+        <div class="power-desc">Canaliza energia cinética das mãos para catalisar reações químicas sem equipamento. Pode criar ácidos, antídotos, explosivos ou materiais compostos em segundos com substâncias ao redor.</div>
+      </div>
+
+      <div class="power-card" style="--card-color: #00CCFF;">
+        <span class="power-level">LVL 8</span>
+        <span class="power-icon">🔬</span>
+        <div class="power-name">Desconstrução Atômica</div>
+        <div class="power-desc">Ao toque, quebra as ligações moleculares de objetos inorgânicos, dissolvendo metais, pedras e compostos artificiais. Não funciona em seres vivos por limitação ética autoposta.</div>
+      </div>
+
+      <div class="power-card" style="--card-color: #FF9500;">
+        <span class="power-level">LVL 9</span>
+        <span class="power-icon">🛡️</span>
+        <div class="power-name">Armadura de Diamante</div>
+        <div class="power-desc">Sintetiza nanoestruturas de carbono na superfície da pele em milissegundos, criando uma camada de diamante hexagonal ultrafina. Resistência a impactos, calor e pressão extremos.</div>
+      </div>
+
+      <div class="power-card" style="--card-color: #FF3C3C;">
+        <span class="power-level">LVL 10</span>
+        <span class="power-icon">💥</span>
+        <div class="power-name">Plasma Químico</div>
+        <div class="power-desc">Poder supremo: oxida o ar ao redor em plasma termodinâmico controlado, liberando rajadas de energia química concentrada. Temperatura de pico: 6.000°C. Uso esgota 80% de sua energia.</div>
+      </div>
+
+      <div class="power-card" style="--card-color: #B44FFF;">
+        <span class="power-level">LVL 7</span>
+        <span class="power-icon">🧬</span>
+        <div class="power-name">Regeneração Bioquímica</div>
+        <div class="power-desc">Acelera reações enzimáticas do próprio corpo, multiplicando a velocidade de cicatrização em 200x. Pode regenerar tecidos danificados em minutos, mas consome nutrientes em alta velocidade.</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ARSENAL / FORMULA TABLE -->
+  <div class="formula-section">
+    <div class="section-header">
+      <div class="section-title">ARSENAL DE COMPOSTOS</div>
+      <div class="section-line"></div>
+    </div>
+
+    <table class="formula-table">
+      <thead>
+        <tr>
+          <th>COMPOSTO</th>
+          <th>FÓRMULA</th>
+          <th>EFEITO EM BATALHA</th>
+          <th>TIPO</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Ácido Rei Potenciado</td>
+          <td>HNO₃ + HCl · 3:1</td>
+          <td>Dissolve qualquer metal em 4 segundos, incluindo ligas exóticas</td>
+          <td><span class="formula-tag red">ATAQUE</span></td>
+        </tr>
+        <tr>
+          <td>Thermite Turbo</td>
+          <td>Al + Fe₂O₃ + Mg</td>
+          <td>Explosão de 2.500°C em ponto preciso, sem dano colateral</td>
+          <td><span class="formula-tag red">ATAQUE</span></td>
+        </tr>
+        <tr>
+          <td>Fumaça Névoa Zero</td>
+          <td>NH₄Cl volatilizado</td>
+          <td>Cortina de neblina que bloqueia visão térmica e eletromagnética</td>
+          <td><span class="formula-tag">SUPORTE</span></td>
+        </tr>
+        <tr>
+          <td>Antídoto Universal</td>
+          <td>NAC + Atropina + EDTA</td>
+          <td>Neutraliza qualquer veneno ou toxina orgânica em 30 segundos</td>
+          <td><span class="formula-tag gold">CURA</span></td>
+        </tr>
+        <tr>
+          <td>Gel Protetor KM-7</td>
+          <td>Polímero de siloxano</td>
+          <td>Cobre superfícies criando barreira à prova de bala temporária</td>
+          <td><span class="formula-tag">DEFESA</span></td>
+        </tr>
+        <tr>
+          <td>Napalm de Precisão</td>
+          <td>C₆H₆ + Al(OH)₃</td>
+          <td>Incêndio que adere a superfícies e é impossível de apagar com água</td>
+          <td><span class="formula-tag red">ATAQUE</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ORIGIN TIMELINE -->
+  <div class="powers-section">
+    <div class="section-header">
+      <div class="section-title">LINHA DO TEMPO</div>
+      <div class="section-line"></div>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-year">ANO 01 · INFÂNCIA</div>
+        <div class="timeline-text">Aos 5 anos reconstrói um rádio quebrado lendo o manual e substituindo componentes com materiais improvisados. Aos 8, memoriza toda a tabela periódica "de graça, era interessante".</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">ANO 14 · O ACIDENTE</div>
+        <div class="timeline-text">Raio atinge laboratório caseiro durante síntese experimental. Kaito acorda 3 dias depois em coma. Ao abrir os olhos, vê o médico como uma nuvem de moléculas coloridas e diz: "Você tem deficiência de vitamina D. Tome sol, doutor."</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">ANO 15 · TREINAMENTO</div>
+        <div class="timeline-text">Passa um ano catalogando seus poderes com rigor científico. Preenche 47 cadernos com fórmulas, limites e possibilidades. Cria o codinome "Alquimius" ironicamente — "porque a ciência moderna destruiu a alquimia. Eu sou o contrário disso."</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">ANO 17 · ESTREIA</div>
+        <div class="timeline-text">Paralisa o ataque de um mecanoide alienígena ao São Paulo dissolendo sua estrutura de titânio com ácido rei sintetizado do ar. A batalha dura 4 minutos e 12 segundos. Kaito anota o tempo no caderno.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WEAKNESSES -->
+  <div class="powers-section">
+    <div class="section-header">
+      <div class="section-title">FRAQUEZAS</div>
+      <div class="section-line"></div>
+    </div>
+    <div class="weakness-grid">
+      <div class="weakness-card">
+        <div class="weakness-title">⚠ SOBRECARGA COGNITIVA</div>
+        <div class="weakness-desc">Em ambientes com muitos compostos simultâneos (fábricas, laboratórios), a Visão Molecular sobrecarrega o cérebro. Pode causar convulsões se não filtrar ativamente.</div>
+      </div>
+      <div class="weakness-card">
+        <div class="weakness-title">⚠ DEPENDÊNCIA DE MATÉRIA</div>
+        <div class="weakness-desc">Não cria do nada — precisa de átomos disponíveis no ambiente. Em espaço vácuo ou ambientes controlados, sua síntese é drasticamente limitada.</div>
+      </div>
+      <div class="weakness-card">
+        <div class="weakness-title">⚠ FOME EXTREMA</div>
+        <div class="weakness-desc">Regeneração e sínteses pesadas consomem seus próprios nutrientes. Após batalhas longas, pode colapsar de hipoglicemia severa. Carrega sempre uma bolsa de barras de proteína.</div>
+      </div>
+      <div class="weakness-card">
+        <div class="weakness-title">⚠ ORGULHO CIENTÍFICO</div>
+        <div class="weakness-desc">Subestima oponentes que classifica como "quimicamente irrelevantes". Já perdeu batalhas por insistir em analisar o inimigo antes de agir, como se fosse um experimento.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-text">FICHA GERADA · UNIVERSO <span>ALQUIMIUS</span> · CLASSIFICAÇÃO <span>CLASSE-S CONFIRMADA</span> · 10 BILHÕES POR CENTO</div>
+  </div>
+
+</div>
+
+<script>
+  // Generate floating molecule particles
+  const container = document.getElementById('molecules');
+  const colors = ['#00FFB2', '#FFD700', '#00CCFF', '#FF3C3C', '#B44FFF'];
+  const sizes = [4, 6, 8, 10, 14, 20, 30];
+
+  for (let i = 0; i < 30; i++) {
+    const mol = document.createElement('div');
+    mol.className = 'mol';
+    const size = sizes[Math.floor(Math.random() * sizes.length)];
+    const color = colors[Math.floor(Math.random() * colors.length)];
+    mol.style.cssText = `
+      width: ${size}px;
+      height: ${size}px;
+      background: ${color};
+      left: ${Math.random() * 100}%;
+      animation-duration: ${8 + Math.random() * 20}s;
+      animation-delay: ${-Math.random() * 20}s;
+      opacity: ${0.05 + Math.random() * 0.12};
+    `;
+    container.appendChild(mol);
+  }
+</script>
+</body>
+</html>
